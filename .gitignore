@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Datos de terceros y generados (ver docs/datos.md, decisión D-10)
+data/raw/
+data/processed/
+data/external/
+
+# Modelos y salidas pesadas
+checkpoints/
+*.pt
+*.pth
+runs/
+wandb/
+
+# Sistema
+.DS_Store
+Thumbs.db
+.env
