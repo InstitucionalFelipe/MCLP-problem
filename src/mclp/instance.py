@@ -21,9 +21,14 @@ cobertura y para graficar, pero la evaluación solo usa ``weights``, ``coverage`
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import cached_property
 from pathlib import Path
 
 import numpy as np
+from scipy import sparse
+
+EARTH_RADIUS_M = 6_378_100.0
+"""Radio terrestre (m) que usa el benchmark de Wang y Zhou para las instancias de Máximo."""
 
 
 @dataclass(frozen=True, eq=False)
@@ -90,6 +95,15 @@ class MCLPInstance:
         """Suma de toda la demanda; cota superior trivial del objetivo."""
         return float(self.weights.sum())
 
+    @cached_property
+    def coverage_csc(self) -> sparse.csc_matrix:
+        """Cobertura como matriz dispersa (n, m) de 0/1 en float, por columnas (sitios).
+
+        Los algoritmos la usan para calcular ganancias con productos matriz-vector sin
+        recorrer la matriz densa. Se calcula una sola vez por instancia.
+        """
+        return sparse.csc_matrix(self.coverage, dtype=np.float64)
+
     @classmethod
     def from_coordinates(
         cls,
@@ -99,17 +113,19 @@ class MCLPInstance:
         radius: float,
         p: int,
         name: str = "instance",
+        metric: str = "euclidean",
     ) -> MCLPInstance:
-        """Construye la instancia calculando la cobertura con distancia euclidiana.
+        """Construye la instancia calculando la cobertura a partir de coordenadas.
 
-        El sitio j cubre al punto i si ``||demand_xy[i] - site_xy[j]|| <= radius``
-        (desigualdad no estricta, como en la definición de N_i).
+        El sitio j cubre al punto i si ``d(i, j) <= radius`` (desigualdad no estricta,
+        como en la definición de N_i). Ver :func:`coverage_from_coordinates` para las
+        métricas disponibles.
         """
         demand_xy = np.asarray(demand_xy, dtype=float)
         site_xy = np.asarray(site_xy, dtype=float)
         if radius < 0:
             raise ValueError("radius debe ser no negativo")
-        coverage = coverage_from_coordinates(demand_xy, site_xy, radius)
+        coverage = coverage_from_coordinates(demand_xy, site_xy, radius, metric=metric)
         return cls(
             weights=np.asarray(weights, dtype=float),
             coverage=coverage,
@@ -155,14 +171,47 @@ class MCLPInstance:
 
 
 def coverage_from_coordinates(
-    demand_xy: np.ndarray, site_xy: np.ndarray, radius: float
+    demand_xy: np.ndarray,
+    site_xy: np.ndarray,
+    radius: float,
+    metric: str = "euclidean",
+    chunk_size: int = 2048,
 ) -> np.ndarray:
-    """Matriz booleana (n, m) con ``True`` si la distancia euclidiana es <= radius.
+    """Matriz booleana (n, m) con ``True`` si ``d(i, j) <= radius``.
 
-    Compara distancias al cuadrado para evitar la raíz. Usa memoria O(n * m): adecuado
-    para instancias de hasta decenas de miles de pares; para el benchmark grande se
-    implementará una versión dispersa en la fase 2.
+    Métricas:
+
+    - ``"euclidean"``: distancia en el plano (se comparan distancias al cuadrado).
+    - ``"geo"``: coordenadas (latitud, longitud) en grados; distancia esférica por la
+      ley de los cosenos con radio terrestre 6.378.100 m, la misma convención del
+      código de Wang y Zhou (2025) para las instancias de Máximo. ``radius`` en metros.
+
+    Se calcula por bloques de ``chunk_size`` filas para acotar la memoria temporal.
     """
-    diff = demand_xy[:, None, :] - site_xy[None, :, :]
-    dist2 = np.einsum("nmk,nmk->nm", diff, diff)
-    return dist2 <= radius * radius
+    if metric not in ("euclidean", "geo"):
+        raise ValueError(f"métrica desconocida: {metric!r}")
+    n = demand_xy.shape[0]
+    out = np.empty((n, site_xy.shape[0]), dtype=bool)
+    for start in range(0, n, chunk_size):
+        block = demand_xy[start : start + chunk_size]
+        if metric == "euclidean":
+            diff = block[:, None, :] - site_xy[None, :, :]
+            dist2 = np.einsum("nmk,nmk->nm", diff, diff)
+            out[start : start + len(block)] = dist2 <= radius * radius
+        else:
+            out[start : start + len(block)] = geo_distance_m(block, site_xy) <= radius
+    return out
+
+
+def geo_distance_m(a_latlon: np.ndarray, b_latlon: np.ndarray) -> np.ndarray:
+    """Distancias (len(a), len(b)) en metros por la ley esférica de los cosenos.
+
+    Replica la fórmula de ``ReadingFile.ReadCood`` del código de Wang y Zhou:
+    ``acos(cos(lat1) cos(lat2) cos(lon1 - lon2) + sin(lat1) sin(lat2)) * 6378100``.
+    El argumento del arcocoseno se recorta a [-1, 1] para evitar NaN por redondeo.
+    """
+    lat1 = np.radians(a_latlon[:, 0])[:, None]
+    lat2 = np.radians(b_latlon[:, 0])[None, :]
+    dlon = np.radians(a_latlon[:, 1])[:, None] - np.radians(b_latlon[:, 1])[None, :]
+    cos_angle = np.cos(lat1) * np.cos(lat2) * np.cos(dlon) + np.sin(lat1) * np.sin(lat2)
+    return np.arccos(np.clip(cos_angle, -1.0, 1.0)) * EARTH_RADIUS_M
