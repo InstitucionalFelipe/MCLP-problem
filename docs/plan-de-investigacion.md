@@ -38,8 +38,8 @@ Preguntas específicas:
 | Fase | Objetivo | Entregable | Estado |
 |---|---|---|---|
 | **0. Definición** | Fijar objetivo, alcance y decisiones iniciales | Este plan, [registro de decisiones](decisiones.md), [bitácora](../bitacora/README.md) | Completa |
-| **1. Repositorio base** | Estructura de código, entorno reproducible, pruebas automáticas, convenciones | `src/`, `configs/`, `tests/`, `requirements.txt`, comando de prueba rápida | En revisión (PR) |
-| **2. Núcleo de evaluación** | Formulación MCLP, evaluador de objetivo y factibilidad, generador de instancias, MILP con HiGHS, *Greedy*, *Lazy Greedy*, búsqueda local por intercambio, algoritmo genético | Código probado con instancias de solución conocida + primeros resultados en CSV | Pendiente |
+| **1. Repositorio base** | Estructura de código, entorno reproducible, pruebas automáticas, convenciones | `src/`, `configs/`, `tests/`, `requirements.txt`, comando de prueba rápida | Completa |
+| **2. Núcleo de evaluación** | Formulación MCLP, evaluador de objetivo y factibilidad, generador de instancias, MILP con HiGHS, *Greedy*, *Lazy Greedy*, búsqueda local por intercambio, algoritmo genético | Código probado con instancias de solución conocida + primeros resultados en CSV | En revisión (PR) |
 | **3. Líneas base neuronales** | Attention Model (Kool et al.) y reimplementación documentada de ReCovNet | Modelos entrenados, checkpoints, [tabla de fidelidad](reproduccion-recovnet.md) | Pendiente |
 | **4. Contribución propia** | Atención + mejora (P2) y atención + poda + exacto (P3) | Métodos nuevos comparados contra todas las líneas base | Pendiente |
 | **5. Experimentos y caso aplicado** | Benchmark riguroso en instancias grandes + caso real de Santiago (opcional) | Resultados, figuras, informe final | Pendiente |

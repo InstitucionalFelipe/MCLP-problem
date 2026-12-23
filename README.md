@@ -2,7 +2,7 @@
 
 Investigación exploratoria sobre **modelos de atención aplicados al Problema de Localización de Máxima Cobertura (MCLP)**.
 
-> **Estado:** fase 1 (repositorio base). Ya existe la infraestructura verificada: instancias, evaluación independiente del objetivo y las restricciones, generación sintética reproducible, registro de resultados y pruebas automáticas. Los algoritmos de investigación empiezan en la fase 2.
+> **Estado:** fase 2 (núcleo de evaluación). Hay un MILP con HiGHS validado contra óptimos publicados, heurísticas clásicas (*greedy*, *lazy greedy*, búsqueda local, genético), lectores del benchmark de Wang y Zhou y los primeros resultados comparativos versionados. Los modelos de atención empiezan en la fase 3.
 
 ## Objetivo
 
@@ -16,9 +16,11 @@ Ambas se compararán contra un solver exacto, heurísticas clásicas fuertes y r
 ## Inicio rápido
 
 ```bash
-uv sync                                    # instala el entorno (ver docs/entorno.md)
-uv run pytest                              # pruebas automáticas
-uv run python experiments/smoke_test.py    # prueba rápida de toda la tubería
+uv sync                                                # instala el entorno (ver docs/entorno.md)
+uv run python experiments/download_benchmark.py        # benchmark de Wang y Zhou (no versionado)
+uv run pytest                                          # pruebas automáticas
+uv run python experiments/smoke_test.py                # prueba rápida de toda la tubería
+uv run python experiments/run_experiment.py --config configs/fase2_sjc.yaml   # un experimento
 ```
 
 Instrucciones completas para Windows, GPU y pip en [docs/entorno.md](docs/entorno.md).
@@ -38,7 +40,8 @@ Instrucciones completas para Windows, GPU y pip en [docs/entorno.md](docs/entorn
 2. [`src/mclp/evaluation.py`](src/mclp/evaluation.py): cómo se calcula el objetivo y se verifican las restricciones.
 3. [`tests/conftest.py`](tests/conftest.py) y [`tests/test_evaluation.py`](tests/test_evaluation.py): ejemplo resuelto a mano.
 4. [`src/mclp/generators.py`](src/mclp/generators.py): instancias sintéticas y separación de semillas.
-5. [`experiments/smoke_test.py`](experiments/smoke_test.py): cómo se arma un experimento completo.
+5. [`src/mclp/algorithms/`](src/README.md#algoritmos): MILP, *greedy*, búsqueda local y genético.
+6. [`experiments/run_experiment.py`](experiments/run_experiment.py): cómo se arma un experimento completo y cómo se elige la referencia.
 
 ## Estructura
 

@@ -5,7 +5,15 @@
 Salidas de los experimentos. Cada corrida crea `results/<experimento>/<fecha>_<hash>/` (ver [`experiments/`](../experiments/README.md)).
 
 - Las salidas de la prueba rápida (`results/smoke/`) **no se versionan**: se regeneran en segundos.
-- Los resultados que respalden conclusiones se versionarán y se citarán desde la [bitácora](../bitacora/README.md) con su commit.
+- Los resultados que respaldan conclusiones **sí se versionan** y se citan desde la [bitácora](../bitacora/README.md).
+
+## Corridas versionadas
+
+| Carpeta | Experimento | Entrada de bitácora |
+|---|---|---|
+| `fase2_sinteticas/` | Heurísticas vs. óptimo en instancias uniformes | [Fase 2](../bitacora/2026-12-23_fase2-nucleo-evaluacion.md) |
+| `fase2_sjc/` | SJC324 / 500 / 818 vs. óptimos publicados y de HiGHS | [Fase 2](../bitacora/2026-12-23_fase2-nucleo-evaluacion.md) |
+| `fase2_maximo/` | Bronx / San Francisco / Kings vs. mejores soluciones conocidas | [Fase 2](../bitacora/2026-12-23_fase2-nucleo-evaluacion.md) |
 
 ## Columnas de `results.csv`
 
@@ -26,3 +34,6 @@ Salidas de los experimentos. Cada corrida crea `results/<experimento>/<fecha>_<h
 | `solution` | Sitios abiertos, ordenados |
 | `config_hash` | Huella de la configuración usada |
 | `git_commit` | Commit del código (`-dirty` si había cambios sin confirmar) |
+| `status` | Estado informado por el algoritmo (MILP: `Optimal` o `Time limit reached`; búsqueda local: motivo de parada) |
+| `upper_bound` | Cota superior del MILP (solo MILP) |
+| `reference_source` | Origen de la referencia (paper publicado o HiGHS) |
