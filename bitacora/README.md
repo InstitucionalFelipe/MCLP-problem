@@ -9,6 +9,7 @@ Registro cronológico del trabajo. Cada sesión de trabajo agrega **un archivo**
 | Fecha | Entrada | Fase | Resumen |
 |---|---|---|---|
 | 2026-12-21 | [Inicio de la investigación](2026-12-21_inicio.md) | 0 | Objetivo, alcance, deliberaciones y decisiones iniciales; creación del repositorio |
+| 2026-12-23 | [Fase 1: repositorio base](2026-12-23_fase1-repositorio-base.md) | 1 | Paquete `mclp`, evaluación independiente, generador sintético, 48 pruebas, CI, prueba rápida |
 
 ## Plantilla para nuevas entradas
 

@@ -22,3 +22,9 @@ wandb/
 .DS_Store
 Thumbs.db
 .env
+
+# Instalación editable
+*.egg-info/
+
+# Salidas de la prueba rápida (se regeneran con experiments/smoke_test.py)
+results/smoke/
