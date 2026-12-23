@@ -1,0 +1,23 @@
+# Prueba rápida de la tubería completa (fase 1).
+# Genera instancias diminutas, obtiene el óptimo por fuerza bruta y una solución
+# aleatoria, recalcula objetivo y factibilidad, y exporta los resultados a CSV.
+# Tiempo esperado: pocos segundos en cualquier computador.
+
+experiment: smoke_test
+seed: 1234                 # semilla base: instancias y algoritmos aleatorios
+
+dataset:
+  split: test              # train | val | test (flujos aleatorios independientes)
+  n_instances: 5
+  n_demand: 30             # puntos de demanda (n)
+  n_sites: 12              # sitios candidatos (m); C(12, 3) = 220 combinaciones
+  p: 3                     # instalaciones a abrir
+  radius: 0.2              # radio de cobertura en el cuadrado unitario
+  weight_low: 1            # demanda mínima por punto
+  weight_high: 100         # demanda máxima por punto
+
+algorithms:
+  - brute_force            # óptimo exacto (referencia)
+  - random                 # solución factible aleatoria (piso)
+
+output_dir: results/smoke  # cada corrida crea una subcarpeta con fecha y hash
