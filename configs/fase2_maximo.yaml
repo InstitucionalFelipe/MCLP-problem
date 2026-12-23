@@ -1,0 +1,44 @@
+# Fase 2 — instancias urbanas grandes de Máximo et al. (Bronx, San Francisco, Kings).
+# Radios en metros (distancia esférica, convención del benchmark). Referencias: mejores
+# soluciones conocidas (BKS) de AILS-PR (Máximo, Cordeau y Nascimento), tal como las
+# reporta Zhang y Chen (2026, arXiv:2611.25434, Tabla I).
+# Requiere: uv run python experiments/download_benchmark.py
+
+experiment: fase2_maximo
+seed: 2026
+stochastic_repeats: 3
+
+instances:
+  - source: wang_zhou
+    name: Bronx3839
+    p: [50, 70]
+    radius: [600]
+    references:
+      - {p: 50, radius: 600, value: 1205051, type: best_known, source: "AILS-PR vía Zhang y Chen (2026)"}
+      - {p: 70, radius: 600, value: 1348232, type: best_known, source: "AILS-PR vía Zhang y Chen (2026)"}
+  - source: wang_zhou
+    name: SanFrancisco5137
+    p: [50, 70]
+    radius: [600]
+    references:
+      - {p: 50, radius: 600, value: 617592, type: best_known, source: "AILS-PR vía Zhang y Chen (2026)"}
+      - {p: 70, radius: 600, value: 733772, type: best_known, source: "AILS-PR vía Zhang y Chen (2026)"}
+  - source: wang_zhou
+    name: Kings7730
+    p: [50, 60, 70, 80, 90]
+    radius: [800]
+    references:
+      - {p: 50, radius: 800, value: 2022077, type: best_known, source: "AILS-PR vía Zhang y Chen (2026)"}
+      - {p: 60, radius: 800, value: 2227025, type: best_known, source: "AILS-PR vía Zhang y Chen (2026)"}
+      - {p: 70, radius: 800, value: 2380660, type: best_known, source: "AILS-PR vía Zhang y Chen (2026)"}
+      - {p: 80, radius: 800, value: 2467701, type: best_known, source: "AILS-PR vía Zhang y Chen (2026)"}
+      - {p: 90, radius: 800, value: 2502669, type: best_known, source: "AILS-PR vía Zhang y Chen (2026)"}
+
+algorithms: [milp, greedy, lazy_greedy, local_search, genetic, random]
+
+params:
+  milp: {time_limit: 300}
+  local_search: {time_limit: 120}
+  genetic: {population_size: 50, generations: 200, crossover_prob: 0.4, mutation_prob: 0.1}
+
+output_dir: results/fase2_maximo

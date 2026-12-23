@@ -37,6 +37,9 @@ class ResultRecord:
     solution: str
     config_hash: str
     git_commit: str
+    status: str = ""
+    upper_bound: float | None = None
+    reference_source: str = ""
 
     def __post_init__(self) -> None:
         if self.reference_type not in REFERENCE_TYPES:

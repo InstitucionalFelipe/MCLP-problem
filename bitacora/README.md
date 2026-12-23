@@ -10,6 +10,7 @@ Registro cronológico del trabajo. Cada sesión de trabajo agrega **un archivo**
 |---|---|---|---|
 | 2026-12-21 | [Inicio de la investigación](2026-12-21_inicio.md) | 0 | Objetivo, alcance, deliberaciones y decisiones iniciales; creación del repositorio |
 | 2026-12-23 | [Fase 1: repositorio base](2026-12-23_fase1-repositorio-base.md) | 1 | Paquete `mclp`, evaluación independiente, generador sintético, 48 pruebas, CI, prueba rápida |
+| 2026-12-23 | [Fase 2: núcleo de evaluación](2026-12-23_fase2-nucleo-evaluacion.md) | 2 | MILP validado contra óptimos publicados, heurísticas, benchmark Wang y Zhou; HiGHS falla en Kings a 300 s |
 
 ## Plantilla para nuevas entradas
 

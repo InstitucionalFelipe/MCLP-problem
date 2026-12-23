@@ -29,7 +29,7 @@ Conclusión ([D-11](decisiones.md)): una réplica exacta **no es posible**. Se h
 | Definición de Gᵢⱼ y dᵢⱼ en las ec. 13–14 | Imprecisa | Proponer una interpretación y documentarla |
 | Definición de gᵢ | Sin fórmula explícita; mezcla población y tráfico | En instancias sintéticas, pesos generados |
 | Tasa de aprendizaje "10e-4" | Literalmente 0,001; probablemente quiso decir 0,0001 | Probar ambas |
-| Operadores del genético | Codificación, selección, cruce, mutación y reparación no descritos | Diseño propio documentado |
+| Operadores del genético | Codificación, selección, cruce, mutación y reparación no descritos | Diseño propio implementado en la fase 2 ([`genetic.py`](../src/mclp/algorithms/genetic.py), [D-28](decisiones.md)) |
 | tanh sobre puntajes enmascarados con −∞ | Da −1, no probabilidad cero, contradiciendo el enmascaramiento | Enmascarar después de tanh |
 
 ## Inconsistencias internas del paper

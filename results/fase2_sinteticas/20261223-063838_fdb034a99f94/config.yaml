@@ -1,0 +1,44 @@
+experiment: fase2_sinteticas
+seed: 2026
+stochastic_repeats: 3
+instances:
+- source: synthetic
+  label: chica
+  split: test
+  n_instances: 10
+  spec:
+    n_demand: 200
+    n_sites: 100
+    p: 10
+    radius: 0.1
+    weight_low: 1
+    weight_high: 100
+- source: synthetic
+  label: mediana
+  split: test
+  n_instances: 10
+  spec:
+    n_demand: 1000
+    n_sites: 300
+    p: 20
+    radius: 0.06
+    weight_low: 1
+    weight_high: 100
+algorithms:
+- milp
+- greedy
+- lazy_greedy
+- local_search
+- genetic
+- random
+params:
+  milp:
+    time_limit: 120
+  local_search:
+    time_limit: 60
+  genetic:
+    population_size: 50
+    generations: 200
+    crossover_prob: 0.4
+    mutation_prob: 0.1
+output_dir: results/fase2_sinteticas
